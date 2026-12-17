@@ -64,6 +64,7 @@ These specs decompose that document into buildable units. Where the two disagree
 | Resilience | `22-boot-persistence.md` | 01 | ✅ Done |
 | Compliance | `23-play-compliance.md` | 11, 18 | ✅ Done |
 | Media Downloader | `26-video-downloader.md` | 02, 25 | ✅ Done |
+| Wallpaper | `27-wallpaper-rotation.md` | 02, 07, 22, 25 | 🔶 In Progress (code complete, device checks pending) |
 
 ## Capability coverage (app-tracker.md §8)
 

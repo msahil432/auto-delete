@@ -47,18 +47,12 @@ class MainActivity : ComponentActivity() {
             message = "MainActivity onCreate",
             data = mapOf("fileCleanupActive" to isFileCleanupActive)
         )
-        if (isFileCleanupActive) {
-            val serviceIntent = Intent(this, FileMonitorService::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                try {
-                    startForegroundService(serviceIntent)
-                } catch (e: Exception) {
-                    // Ignore if not allowed in background
-                    Sentry.captureException(e)
-                }
-            } else {
-                startService(serviceIntent)
-            }
+        // Service runs for File Cleanup, or for wallpaper rotation in UNLOCK mode (spec 27 D2)
+        val wallpaperSettings = runBlocking {
+            com.msahil432.multitool.wallpaper.WallpaperComponents.settings(this@MainActivity).settings.first()
+        }
+        if (com.msahil432.multitool.service.MonitorServiceGate.shouldRunMonitorService(isFileCleanupActive, wallpaperSettings)) {
+            com.msahil432.multitool.service.MonitorServiceGate.startMonitorService(this)
         }
 
         setContent {

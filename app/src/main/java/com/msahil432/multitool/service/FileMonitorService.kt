@@ -42,11 +42,17 @@ class FileMonitorService : Service() {
     private lateinit var blockingRepo: BlockingRepository
     private lateinit var blockEngine: BlockEngine
     private lateinit var blockController: BlockEnforcementController
+    private lateinit var wallpaperRotator: com.msahil432.multitool.wallpaper.WallpaperRotator
     private val unlockReceiver = ScreenUnlockReceiver { type ->
         coroutineScope.launch {
             usageRepo.recordUnlock(type)
             if (type == UnlockType.USER_PRESENT) {
                 usageRepo.recordTimeline("", TimelineEventType.UNLOCK)
+                try {
+                    wallpaperRotator.onUnlock()
+                } catch (e: Exception) {
+                    Sentry.captureException(e)
+                }
             }
         }
     }
@@ -75,6 +81,8 @@ class FileMonitorService : Service() {
             settingsRepo = settingsRepo
         )
         blockController.start(this)
+
+        wallpaperRotator = com.msahil432.multitool.wallpaper.WallpaperComponents.rotator(applicationContext)
 
         val unlockFilter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON)

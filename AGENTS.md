@@ -33,6 +33,7 @@ Package: `com.msahil432.multitool` | minSdk 35 | targetSdk 37 | Kotlin + Jetpack
     - `admin` (device admin status, receiver callbacks)
     - `navigation` (screen route changes, modal transitions)
     - `system` (boot receiver, battery optimization, OEM autostart)
+    - `wallpaper` (photo import/removal, crop journey, rotation apply, schedule changes)
   - **Format**: Include structured context: `"Category: Action / Event (key=value, key2=value2)"` or configure `Breadcrumb` with explicit `category`, `message`, and structured data.
   - **Ring Buffer Protection & Throttling**: Sentry maintains a default ring buffer of 100 breadcrumbs. **Never spam breadcrumbs in high-frequency loops, per-frame renders, or 1-second tickers**. Record only state transitions, timer start/stop, milestones, and terminal states.
   - **Privacy & Security Constraints (Zero-PII)**:

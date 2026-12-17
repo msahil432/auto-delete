@@ -15,6 +15,7 @@ Your privacy is paramount. This document outlines the data practices, storage me
 * **Zero Telemetry / Zero Exfiltration:** The App does **not** transmit any telemetry, analytics, personal identifiers, usage patterns, or monitoring data off your device.
 * **No Third-Party Trackers:** The App contains no advertising SDKs, no cloud tracking SDKs, no analytics services (e.g. Firebase Analytics, Google Analytics), and no remote crash reporting services that collect user information.
 * **No Cloud Accounts Required:** The App requires no user registration, email, phone number, login, or cloud authentication.
+* **Wallpaper Photos:** Photos you pick for wallpaper rotation are copied unchanged into the App's private storage. They are never uploaded, are deleted when you remove them from the list or uninstall the App, and are excluded from Android backups.
 * **Purge on Uninstall:** When you uninstall the App, all stored data, custom profiles, usage history, and configuration files are permanently and automatically deleted by Android.
 
 ---
@@ -67,6 +68,7 @@ The App utilizes specific sensitive Android permissions solely for executing cor
 | **Web Browsing & Search Queries** | No | No | Yes (On-device browser log if enabled) | User can clear log at any time |
 | **Files & Documents** | No | No | Yes (Local folders monitored) | User-managed |
 | **Photos & Videos** | No | No | Yes (User-downloaded media only) | User-managed / deleted on uninstall |
+| **Wallpaper Photos** | No | No | Yes (User-selected photos, app-private copies) | Deleted when removed from the list or on uninstall; excluded from backups |
 | **Messages & Communications** | No | No | No | N/A |
 | **Financial / Payment Info** | No | No | No | N/A |
 | **Device or Other IDs** | No | No | No | N/A |

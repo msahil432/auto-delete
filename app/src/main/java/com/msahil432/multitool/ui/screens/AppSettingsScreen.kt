@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Layers
@@ -62,7 +63,8 @@ fun AppSettingsScreen(
   onActivateFileCleanup: (() -> Unit)? = null,
   onActivateUsageStats: (() -> Unit)? = null,
   onActivateAppFocus: (() -> Unit)? = null,
-  onNavigateToVideoDownloader: (() -> Unit)? = null
+  onNavigateToVideoDownloader: (() -> Unit)? = null,
+  onNavigateToWallpaper: (() -> Unit)? = null
 ) {
   val context = androidx.compose.ui.platform.LocalContext.current
   val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
@@ -118,6 +120,7 @@ fun AppSettingsScreen(
     onNavigateToGeofences = onNavigateToGeofences,
     onNavigateToStrictMode = onNavigateToStrictMode,
     onNavigateToVideoDownloader = onNavigateToVideoDownloader,
+    onNavigateToWallpaper = onNavigateToWallpaper,
     onActivateAppFocus = onActivateAppFocus,
     onGrantListener = { showPermissionDisclosure = true },
     onToggleNotificationVault = { checked ->
@@ -273,6 +276,7 @@ fun AppSettingsContent(
   onNavigateToGeofences: (() -> Unit)? = null,
   onNavigateToStrictMode: (() -> Unit)? = null,
   onNavigateToVideoDownloader: (() -> Unit)? = null,
+  onNavigateToWallpaper: (() -> Unit)? = null,
   onActivateAppFocus: (() -> Unit)? = null,
   onGrantListener: () -> Unit = {},
   onToggleNotificationVault: (Boolean) -> Unit = {},
@@ -523,6 +527,18 @@ fun AppSettingsContent(
           subtitle = "Download videos and GIFs from web pages",
           leadingIcon = Icons.Default.Download,
           onClick = onNavigateToVideoDownloader
+        )
+        HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+      }
+
+      // ── Wallpaper rotation (spec 27) ──────────────────────────────────────
+      if (onNavigateToWallpaper != null) {
+        SectionHeader(title = "Wallpaper")
+        SettingRow(
+          title = "Wallpaper rotation",
+          subtitle = "Rotate your own photos as wallpaper",
+          leadingIcon = Icons.Default.Image,
+          onClick = onNavigateToWallpaper
         )
         HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
       }

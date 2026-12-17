@@ -88,9 +88,10 @@ interface AppDao {
         BrowsingEvent::class,
         VaultedNotification::class,
         GeofenceProfile::class,
-        DownloadItem::class
+        DownloadItem::class,
+        WallpaperItem::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -115,6 +116,9 @@ abstract class AppDatabase : RoomDatabase() {
 
     /** Returns the DAO for media downloads. */
     abstract fun downloadDao(): DownloadDao
+
+    /** Returns the DAO for wallpaper rotation photos. */
+    abstract fun wallpaperDao(): WallpaperDao
 
     companion object {
         /** Migration from database version 1 to 2, introducing the `downloads` table and indexes. */
@@ -153,9 +157,30 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL("UPDATE `downloads` SET `transcodeStatus` = 'NOT_APPLICABLE' WHERE `mediaType` IN ('GIF', 'ANIMATED_WEBP')")
             }
         }
+
+        /** Migration from database version 3 to 4, adding the `wallpaper_items` table for wallpaper rotation (spec 27). */
+        val MIGRATION_3_4 = object : androidx.room.migration.Migration(3, 4) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `wallpaper_items` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `fileName` TEXT NOT NULL,
+                        `thumbFileName` TEXT NOT NULL,
+                        `position` INTEGER NOT NULL,
+                        `customStartMinute` INTEGER,
+                        `rawWidthPx` INTEGER NOT NULL,
+                        `rawHeightPx` INTEGER NOT NULL,
+                        `exifOrientation` INTEGER NOT NULL,
+                        `cropLeft` REAL NOT NULL,
+                        `cropTop` REAL NOT NULL,
+                        `cropRight` REAL NOT NULL,
+                        `cropBottom` REAL NOT NULL,
+                        `sizeBytes` INTEGER NOT NULL,
+                        `addedAt` INTEGER NOT NULL
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_wallpaper_items_position` ON `wallpaper_items` (`position`)")
+            }
+        }
     }
 }
-
-
-
-

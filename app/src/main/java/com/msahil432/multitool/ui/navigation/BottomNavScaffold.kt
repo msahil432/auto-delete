@@ -20,7 +20,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.msahil432.multitool.data.AppDao
 import com.msahil432.multitool.data.SettingsRepository
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.msahil432.multitool.ui.screens.AppSettingsScreen
+import com.msahil432.multitool.ui.screens.WallpaperScreen
+import com.msahil432.multitool.ui.screens.WallpaperCropScreen
 import com.msahil432.multitool.ui.screens.BlockingHomeScreen
 import com.msahil432.multitool.ui.screens.FilesHomeScreen
 import com.msahil432.multitool.ui.screens.FolderDetailScreen
@@ -234,6 +237,7 @@ fun BottomNavScaffold(
           onNavigateToGeofences = { navController.navigate("geofence_profiles") },
           onNavigateToStrictMode = { navController.navigate("strict_mode") },
           onNavigateToVideoDownloader = { navController.navigate("video_downloader") },
+          onNavigateToWallpaper = { navController.navigate("wallpaper") },
           onActivateAppFocus = {
             CoroutineScope(Dispatchers.Main).launch {
               settingsRepository.setModuleAppFocus(true)
@@ -283,6 +287,25 @@ fun BottomNavScaffold(
           onBack = { navController.popBackStack() },
           onNavigateToDownloads = { navController.navigate("download_list") },
           initialUrl = decodedUrl
+        )
+      }
+      composable("wallpaper") {
+        WallpaperScreen(
+          onBack = { navController.popBackStack() },
+          onOpenCrop = { ids -> navController.navigate("wallpaper_crop/${ids.joinToString(",")}") }
+        )
+      }
+      composable("wallpaper_crop/{ids}") { backStackEntry ->
+        val ids = backStackEntry.arguments?.getString("ids").orEmpty()
+          .split(",").mapNotNull { it.toLongOrNull() }
+        val cropViewModel: com.msahil432.multitool.ui.screens.WallpaperCropViewModel = viewModel(
+          factory = com.msahil432.multitool.ui.screens.WallpaperCropViewModel.Factory(
+            androidx.compose.ui.platform.LocalContext.current, ids
+          )
+        )
+        WallpaperCropScreen(
+          onDone = { navController.popBackStack() },
+          viewModel = cropViewModel
         )
       }
       composable("download_list") {

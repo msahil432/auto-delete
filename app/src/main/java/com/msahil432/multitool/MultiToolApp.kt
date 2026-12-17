@@ -21,6 +21,9 @@ import java.util.UUID
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
+/** Wallpaper-rotation settings. A separate file so it can be excluded from backup (spec 27, D3). */
+val Context.wallpaperDataStore: DataStore<Preferences> by preferencesDataStore(name = "wallpaper_settings")
+
 /**
  * Application class responsible for initializing Sentry error tracking, Room database instance,
  * periodic workers, and strict mode controllers.
@@ -35,7 +38,7 @@ class MultiToolApp : Application() {
                     AppDatabase::class.java,
                     "multi_tool_db" // DB file name kept as-is (see 01-rename-package.md decision)
                 )
-                    .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
+                    .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
                     .fallbackToDestructiveMigration(dropAllTables = true)
                     .build().also { _database = it }
             }

@@ -22,6 +22,7 @@ object Breadcrumbs {
     const val CAT_NAVIGATION = "navigation"
     const val CAT_SYSTEM = "system"
     const val CAT_DOWNLOADER = "downloader"
+    const val CAT_WALLPAPER = "wallpaper"
 
     /**
      * Records a breadcrumb with standard category, message, level, and structured metadata.

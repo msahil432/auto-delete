@@ -34,6 +34,7 @@ class BootReceiver : BroadcastReceiver() {
             }
 
             UsageCollectorWorker.schedule(context)
+            com.msahil432.multitool.wallpaper.WallpaperScheduler.sync(context)
 
             val app = context.applicationContext as? MultiToolApp
             if (app != null) {
